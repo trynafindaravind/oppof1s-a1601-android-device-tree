@@ -1,0 +1,3 @@
+add_lunch_combo lineage_oppo_f1s_a1601-user
+add_lunch_combo lineage_oppo_f1s_a1601-userdebug
+add_lunch_combo lineage_oppo_f1s_a1601-eng
