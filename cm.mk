@@ -7,8 +7,8 @@ PRODUCT_RELEASE_NAME := A37
 # Inherit some common CM stuff.
 $(call inherit-product, vendor/cm/config/common_full_phone.mk)
 
-# TODO: add this file.
-#$(call inherit-product, device/oppo/A37/device_A37.mk)
+
+$(call inherit-product, device/oppo/A1601/device_A1601.mk)
 
 ## Device identifier. This must come after all inclusions
 PRODUCT_DEVICE := A1601
