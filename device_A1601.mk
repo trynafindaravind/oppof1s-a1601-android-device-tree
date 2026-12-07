@@ -1,17 +1,19 @@
+LOCAL_PATH := device/oppo/A1601
+
 $(call inherit-product, $(SRC_TARGET_DIR)/product/languages_full.mk)
 
 # The gps config appropriate for this device
 $(call inherit-product, device/common/gps/gps_us_supl.mk)
-#TODO: Adding vendor files.
-#$(call inherit-product-if-exists, vendor/oppo/A37/A37-vendor.mk)
+# Adding vendor files.
+$(call inherit-product-if-exists, vendor/oppo/A1601/A1601-vendor.mk)
 #TODO: Add overlay folders.
-#DEVICE_PACKAGE_OVERLAYS += device/oppo/A37/overlay
+#DEVICE_PACKAGE_OVERLAYS += device/oppo/A1601/overlay
 
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := xhdpi
 
 ifeq ($(TARGET_PREBUILT_KERNEL),)
-	LOCAL_KERNEL := device/oppo/A37/kernel
+	LOCAL_KERNEL := device/oppo/A1601/kernel
 else
 	LOCAL_KERNEL := $(TARGET_PREBUILT_KERNEL)
 endif
@@ -172,7 +174,7 @@ PRODUCT_PACKAGES += \
     resize2fs \
     setup_fs
 
-# Keyhandler
+# Keyhandler #TODO
 PRODUCT_PACKAGES += \
     ConfigPanel \
     com.cyanogenmod.keyhandler
