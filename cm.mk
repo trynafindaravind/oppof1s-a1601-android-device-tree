@@ -18,10 +18,10 @@ PRODUCT_MODEL := OPPO F1s
 PRODUCT_MANUFACTURER := OPPO
 
 
-#TODO: What is this?
+
 PRODUCT_GMS_CLIENTID_BASE := android-oppo
 
-#TODO: Update fingerprint.
+# Update fingerprint.
 PRODUCT_BUILD_PROP_OVERRIDES += \
     PRODUCT_NAME=A1601 \
     BUILD_PRODUCT=oppo6750_15331 \
