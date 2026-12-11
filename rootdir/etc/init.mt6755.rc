@@ -155,7 +155,7 @@ on fs
 #ifdef VENDOR_EDIT//Fanhong.Kong@ProDrv.CHG,modified 2015.9.30 for DRIVER.ISO instead of iAmCdRom.iso   
 #   mount iso9660 loop@/system/etc/iAmCdRom.iso /mnt/cd-rom ro
 #else
- mount iso9660 loop@/system/etc/DRIVER.ISO /mnt/cd-rom ro
+ #mount iso9660 loop@/system/etc/DRIVER.ISO /mnt/cd-rom ro
 #endif 
 
 on post-fs

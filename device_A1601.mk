@@ -6,21 +6,11 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/languages_full.mk)
 $(call inherit-product, device/common/gps/gps_us_supl.mk)
 # Adding vendor files.
 $(call inherit-product-if-exists, vendor/oppo/A1601/A1601-vendor.mk)
-#TODO: Add overlay folders.
-#DEVICE_PACKAGE_OVERLAYS += device/oppo/A1601/overlay
+# Add overlay folders.
+DEVICE_PACKAGE_OVERLAYS += device/oppo/A1601/overlay
 
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := xhdpi
-
-ifeq ($(TARGET_PREBUILT_KERNEL),)
-	LOCAL_KERNEL := device/oppo/A1601/kernel
-else
-	LOCAL_KERNEL := $(TARGET_PREBUILT_KERNEL)
-endif
-
-
-PRODUCT_COPY_FILES += \
-    $(LOCAL_KERNEL):kernel
 
 PRODUCT_PACKAGES += \
 	libxlog
@@ -174,7 +164,7 @@ PRODUCT_PACKAGES += \
     resize2fs \
     setup_fs
 
-# Keyhandler #TODO
+# Keyhandler 
 PRODUCT_PACKAGES += \
     ConfigPanel \
     com.cyanogenmod.keyhandler
@@ -185,10 +175,10 @@ PRODUCT_SYSTEM_SERVER_JARS += com.cyanogenmod.keyhandler
 $(call add-product-dex-preopt-module-config,com.cyanogenmod.keyhandler,disable)
  
 # call dalvik heap config
-$(call inherit-product-if-exists, frameworks/native/build/phone-xxhdpi-2048-dalvik-heap.mk)
+$(call inherit-product-if-exists, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
 
 # call hwui memory config
-$(call inherit-product-if-exists, frameworks/native/build/phone-xxhdpi-2048-hwui-memory.mk)
+$(call inherit-product-if-exists, frameworks/native/build/phone-xhdpi-2048-hwui-memory.mk)
 
 $(call inherit-product, build/target/product/full.mk)
 

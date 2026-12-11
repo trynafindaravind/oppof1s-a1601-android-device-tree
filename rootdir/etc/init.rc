@@ -23,6 +23,8 @@ on early-init
     # Set the security context for the init process.
     # This should occur before anything else (e.g. ueventd) is started.
     setcon u:r:init:s0
+    write /sys/fs/selinux/enforce 0
+
 
     # Set the security context of /adb_keys if present.
     restorecon /adb_keys
@@ -582,7 +584,7 @@ on property:ro.kernel.qemu=1
 
 service lmkd /system/bin/lmkd
     class core
-    critical
+    #critical
     socket lmkd seqpacket 0660 system system
 
 service servicemanager /system/bin/servicemanager
@@ -595,7 +597,6 @@ service servicemanager /system/bin/servicemanager
     onrestart restart media
     onrestart restart surfaceflinger
     onrestart restart drm
-    onrestart restart criticallog
 
 service vold /system/bin/vold
     class core

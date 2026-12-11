@@ -39,16 +39,17 @@ BOARD_HARDWARE_CLASS += \
     hardware/cyanogen/cmhw
 
 # Kernel
-BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2 elevator=deadline
+BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2 androidboot.selinux=permissive
 BOARD_KERNEL_BASE := 0x40078000
 BOARD_KERNEL_PAGESIZE := 2048
 BOARD_MKBOOTIMG_ARGS := --board 1534177272 --kernel_offset 0x00008000 --ramdisk_offset 0x04f88000 --tags_offset 0x03f88000
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 
 #KERNEL_PROPERTIES
-#TARGET_KERNEL_SOURCE := kernel/oppo/A1601
-#TARGET_KERNEL_CONFIG := oppo6750_15131_defconfig
-TARGET_PREBUILT_KERNEL := $(LOCAL_PATH)/kernel
+TARGET_KERNEL_SOURCE := $(LOCAL_PATH)/kernel
+TARGET_KERNEL_CONFIG := oppo6750_15131_defconfig
+TARGET_KERNEL_ARCH := arm64
+#TARGET_PREBUILT_KERNEL := $(LOCAL_PATH)/kernel
 
 # Disable memcpy opt (for audio libraries)
 TARGET_CPU_MEMCPY_OPT_DISABLE := true
@@ -119,7 +120,7 @@ TARGET_USE_CUSTOM_LUN_FILE_PATH := /sys/class/android_usb/android0/f_mass_storag
 
 # Recovery 
 BOARD_HAS_NO_SELECT_BUTTON := true
-TARGET_RECOVERY_FSTAB := device/oppo/A1601/rootdir/etc/fstab.mt6755
+TARGET_RECOVERY_FSTAB := device/oppo/A1601/recovery.fstab
 
 #TARGET_RECOVERY_FSTAB := device/oppo/A1601/twrp.fstab
 TARGET_RECOVERY_PIXEL_FORMAT := "RGBA_8888"
@@ -136,5 +137,8 @@ TW_INCLUDE_JB_CRYPTO := true
 TW_DEFAULT_LANGUAGE := zh_CN
 TW_BRIGHTNESS_PATH := /sys/devices/platform/leds-mt65xx/leds/lcd-backlight/brightness
 TW_MAX_BRIGHTNESS := 255
+
+TARGET_OTA_ASSERT_DEVICE := A1601,oppo6750_15331
+
 
 
